@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAT399 Project Evaluation & Suggestions</title>
+    <style>
+        :root {
+            /* UGA-inspired colors and academic palette */
+            --primary: #BA0C2F; /* Bulldog Red */
+            --primary-dark: #8a0924;
+            --secondary: #000000; /* Arch Black */
+            --accent: #f4f4f4;
+            --text-main: #333333;
+            --text-light: #666666;
+            --white: #ffffff;
+            --border: #e0e0e0;
+            --shadow: 0 4px 6px rgba(0,0,0,0.05);
+            --radius: 8px;
+            --font-main: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            --font-serif: "Georgia", "Times New Roman", serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-main);
+            line-height: 1.6;
+            color: var(--text-main);
+            background-color: var(--white);
+            font-size: 16px;
+        }
+
+        /* --- Header & Nav --- */
+        header {
+            background-color: var(--secondary);
+            color: var(--white);
+            padding: 1.5rem 0;
+            border-bottom: 4px solid var(--primary);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .header-content h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .header-content p {
+            font-size: 1rem;
+            opacity: 0.9;
+            margin-top: 0.5rem;
+        }
+
+        .breadcrumb {
+            margin-top: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .breadcrumb a {
+            color: #ccc;
+            text-decoration: none;
+        }
+
+        .breadcrumb span {
+            color: var(--white);
+        }
+
+        /* --- Hero & Image Section --- */
+        .hero-section {
+            padding: 2rem 0;
+            background-color: var(--accent);
+            text-align: center;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .evaluation-image-container {
+            margin: 2rem auto;
+            max-width: 100%;
+            background: var(--white);
+            padding: 1rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            display: inline-block;
+        }
+
+        .evaluation-image-container img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 4px;
+        }
+
+        /* --- Main Content Layout --- */
+        main {
+            padding: 3rem 0;
+        }
+
+        .intro-text {
+            max-width: 800px;
+            margin: 0 auto 3rem auto;
+            text-align: center;
+            color: var(--text-light);
+        }
+
+        /* --- Navigation for Sections --- */
+        .section-nav {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 3rem;
+        }
+
+        .section-nav a {
+            text-decoration: none;
+            color: var(--primary);
+            border: 1px solid var(--primary);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+            transition: all 0.2s ease;
+            font-size: 0.9rem;
+        }
+
+        .section-nav a:hover {
+            background-color: var(--primary);
+            color: var(--white);
+        }
+
+        /* --- Content Sections --- */
+        section {
+            margin-bottom: 4rem;
+            scroll-margin-top: 2rem;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 0.5rem;
+        }
+
+        .section-header h2 {
+            font-size: 1.8rem;
+            color: var(--secondary);
+            font-family: var(--font-serif);
+        }
+
+        .section-header .icon {
+            font-size: 1.8rem;
+            margin-right: 10px;
+        }
+
+        /* --- Cards & Grid --- */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+            border-color: var(--primary);
+        }
+
+        .card h3 {
+            font-size: 1.2rem;
+            color: var(--primary-dark);
+            margin-bottom: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .card ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+
+        .card ul li {
+            position: relative;
+            padding-left: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-main);
+        }
+
+        .card ul li::before {
+            content: "•";
+            color: var(--primary);
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+            font-size: 1.2rem;
+            line-height: 1.4rem;
+        }
+
+        /* --- Special Components --- */
+        .example-box {
+            background-color: #fff8f8;
+            border-left: 4px solid var(--primary);
+            padding: 1rem;
+            margin-top: 1rem;
+            font-size: 0.95rem;
+            color: #555;
+        }
+
+        .example-title {
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .marks-badge {
+            background-color: var(--secondary);
+            color: var(--white);
+            font-size: 0.75rem;
+            padding: 2px 8px;
+            border-radius: 4px;
+            vertical-align: middle;
+            margin-left: 8px;
+        }
+
+        .quote-box {
+            background-color: var(--secondary);
+            color: var(--white);
+            padding: 2rem;
+            border-radius: var(--radius);
+            text-align: center;
+            position: relative;
+        }
+
+        .quote-box p {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            font-style: italic;
+        }
+
+        .quote-box strong {
+            color: #ffcccc;
+        }
+
+        .timeline-list {
+            list-style: none;
+            border-left: 2px solid var(--border);
+            margin-left: 10px;
+            padding-left: 20px;
+        }
+
+        .timeline-list li {
+            position: relative;
+            margin-bottom: 2rem;
+        }
+
+        .timeline-list li::before {
+            content: '';
+            width: 12px;
+            height: 12px;
+            background: var(--primary);
+            border-radius: 50%;
+            position: absolute;
+            left: -27px;
+            top: 5px;
+            border: 2px solid var(--white);
+        }
+
+        .timeline-time {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        /* --- Poster Section Specifics --- */
+        .poster-guidelines .card-header {
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        /* --- Footer --- */
+        footer {
+            background-color: var(--secondary);
+            color: var(--white);
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 4rem;
+            border-top: 4px solid var(--primary);
+        }
+
+        footer a {
+            color: #ccc;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            color: var(--white);
+        }
+
+        /* --- Responsive --- */
+        @media (max-width: 768px) {
+            .grid-2, .grid-3 {
+                grid-template-columns: 1fr;
+            }
+            
+            .section-header h2 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <h1>MAT399: Project Evaluation & Guide</h1>
+                <p>Course Instructor | Department of Mathematics</p>
+            </div>
+            <div class="breadcrumb">
+                <a href="https://ugamath.github.io/ug-advising/">UG Advising</a> / <span>MAT399 Guide</span>
+            </div>
+        </div>
+    </header>
+
+    <div class="hero-section">
+        <div class="container">
+            <h2>Breakdown of Your 100-Mark Evaluation</h2>
+            <p style="margin-top:0.5rem; color: #555;">Visual overview of the course assessment structure.</p>
+            
+            <figure class="evaluation-image-container">
+                <!-- Using the image URL provided in the prompt -->
+                <img src="https://z-cdn-media.chatglm.cn/files/5f00e465-b9bb-462d-bfa8-80896a61513a.png?auth_key=1876266655-44a5707d51a442ac8b7718d0156d97cf-0-663685792300e89e91edf4c847be01ba" alt="MAT399 Evaluation Breakdown Infographic showing marks distribution for Presentations, Poster, Report, and Programming">
+                <figcaption style="margin-top:10px; font-size:0.9rem; color:#666;">Figure 1: Evaluation distribution for the semester.</figcaption>
+            </figure>
+        </div>
+    </div>
+
+    <main class="container">
+        
+        <div class="intro-text">
+            <p>Welcome to MAT399. Below, you will find detailed suggestions and guidelines for every component of your evaluation. Follow these steps to ensure your project meets the core requirements and stands out.</p>
+        </div>
+
+        <!-- Navigation Links -->
+        <nav class="section-nav">
+            <a href="#first-presentation">1st Presentation</a>
+            <a href="#second-presentation">2nd Presentation</a>
+            <a href="#programming">Programming</a>
+            <a href="#final-presentation">Final Presentation</a>
+            <a href="#poster">Poster</a>
+            <a href="#report">Report Writing</a>
+        </nav>
+
+        <!-- 1. First Round Presentation -->
+        <section id="first-presentation">
+            <div class="section-header">
+                <span class="icon">1️⃣</span>
+                <h2>First Round of Presentation</h2>
+            </div>
+            <div class="grid-2">
+                <div class="card">
+                    <h3>Explain the Title (Core Requirement)</h3>
+                    <p>Break your title into key terms and define each clearly.</p>
+                    <ul>
+                        <li>Break title into key terms</li>
+                        <li>Define each term clearly</li>
+                        <li>Provide simple examples wherever possible</li>
+                    </ul>
+                    <div class="example-box">
+                        <span class="example-title">Example:</span>
+                        If your title is “Euler Totient function”, you should explain:
+                        <ul style="margin-top:5px; padding-left:20px;">
+                            <li>When two integers are relatively prime?</li>
+                            <li>Define a set U_n={x in N |1<= x,<= n, (x,n)=1}</li>
+                            <li> Few examples, a table of values for Euler Totient function </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Notation & Preliminaries</h3>
+                    <p>Set the stage for your audience.</p>
+                    <ul>
+                        <li>Introduce all symbols and notation you will use</li>
+                        <li>Explain them clearly (do not assume prior knowledge)</li>
+                        <li>Include basic definitions required for your topic</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3>Background & Motivation</h3>
+                    <p>Why should we care about this topic?</p>
+                    <ul>
+                        <li>Why is this topic important?</li>
+                        <li>Where is it used in the real world?</li>
+                        <li>Give a simple motivating problem or question</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3>Plan & References</h3>
+                    <p>Show you have a roadmap.</p>
+                    <ul>
+                        <li><strong>Initial Plan:</strong> What you plan to study, structure, expected outcomes.</li>
+                        <li><strong>References:</strong> Mention at least 2–3 sources (books/articles/notes).</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Second Round Presentation -->
+        <section id="second-presentation">
+            <div class="section-header">
+                <span class="icon">2️⃣</span>
+                <h2>Second Round of Presentation</h2>
+            </div>
+            <p style="margin-bottom: 2rem; color: var(--text-light);">Duration: 15-20 minutes. Focus: History, Literature Review, and Future Plan.</p>
+
+            <ul class="timeline-list">
+                <li>
+                    <span class="timeline-time">History <span class="marks-badge">2 Marks</span></span>
+                    <div class="card">
+                        <ul>
+                            <li>When did this work start?</li>
+                            <li>Few examples of old work/models/reports.</li>
+                            <li>How was it developed or divided into various branches?</li>
+                            <li>Which government organizations are involved?</li>
+                        </ul>
+                    </div>
+                </li>
+                <li>
+                    <span class="timeline-time">Literature Review (LR) <span class="marks-badge">4 Marks</span></span>
+                    <div class="card">
+                        <ul>
+                            <li>Identify which papers, UG theses, lecture notes, or books you are reading.</li>
+                            <li>Provide a clear outline of those papers.</li>
+                            <li>Connect historical context to current literature.</li>
+                        </ul>
+                    </div>
+                </li>
+                <li>
+                    <span class="timeline-time">Future Plan (FP) <span class="marks-badge">4 Marks</span></span>
+                    <div class="card">
+                        <ul>
+                            <li>Specify your future plan properly (how you will work in the next two months after the talk).</li>
+                            <li>Which software are you using?</li>
+                            <li><strong>Mathematical Modelling:</strong> Specify which part of Mathematics you are using.</li>
+                            <li>Any other relevant details fitting your work.</li>
+                        </ul>
+                    </div>
+                </li>
+            </ul>
+            <p style="text-align: center; margin-top: 1rem; font-style: italic;">Note: After this round, there is a break before the final presentations.</p>
+        </section>
+
+        <!-- 3. Programming -->
+        <section id="programming">
+            <div class="section-header">
+                <span class="icon">💻</span>
+                <h2>Programming Component</h2>
+            </div>
+            
+            <div class="quote-box">
+                <p>"Research isn't complete until it's shared. Programming helps you create compelling, interactive charts and visualizations that tell the story of your work far better than a static table ever could."</p>
+                <hr style="border:0; border-top:1px solid #555; margin: 1.5rem auto; width: 50%;">
+                <p><strong>Interdisciplinary Power:</strong> From biology to sociology, from physics to art history, programming is the common thread. A biologist uses Python to analyze gene sequences, while an economist uses the same language to model market trends.</p>
+                <p style="margin-top: 1rem;">Knowing how to code makes you instantly more collaborative. It allows you to work across disciplines and communicate your methods with precision and transparency—the foundation of good science.</p>
+                <p style="margin-top: 1rem;"><strong>Takeaway:</strong> You don't have to become a professional software developer. But by adding programming to your skillset, you are giving yourself the power to ask bigger questions, work smarter, and make a real impact in your field, starting now.</p>
+            </div>
+        </section>
+
+        <!-- 4. Final Presentation -->
+        <section id="final-presentation">
+            <div class="section-header">
+                <span class="icon">3️⃣</span>
+                <h2>Final Presentation (The 30-Minute Arc)</h2>
+            </div>
+
+            <div class="grid-2">
+                <!-- Introduction -->
+                <div class="card" style="border-top: 4px solid var(--primary);">
+                    <h3>Part 1: Introduction (3–4 mins)</h3>
+                    <ul>
+                        <li><strong>The Hook:</strong> Start with a statistic, anecdote, or question.</li>
+                        <li><strong>Topic & Relevance:</strong> Define topic and explain why it matters.</li>
+                        <li><strong>Objective:</strong> State your thesis or main question.</li>
+                        <li><strong>Outline:</strong> Briefly outline the roadmap of the talk.</li>
+                    </ul>
+                </div>
+
+                <!-- Conclusion -->
+                <div class="card" style="border-top: 4px solid var(--primary);">
+                    <h3>Part 3: Conclusion (3–4 mins)</h3>
+                    <ul>
+                        <li><strong>Summary:</strong> Recap key points and core message.</li>
+                        <li><strong>Key Lesson:</strong> State the final takeaway.</li>
+                        <li><strong>Future Scope:</strong> Mention limits of your study and what remains to be researched.</li>
+                    </ul>
+                </div>
+
+                <!-- Body Content -->
+                <div class="card" style="grid-column: 1 / -1; border-top: 4px solid var(--primary);">
+                    <h3>Part 2: Body Content (15–18 mins)</h3>
+                    <div class="grid-3">
+                        <div>
+                            <strong>Framework</strong>
+                            <p>Provide essential context, definitions, and previous work. Keep it concise.</p>
+                        </div>
+                        <div>
+                            <strong>Main Points</strong>
+                            <p>Present 3–5 key points supporting your objective. Use a logical flow (chronological, thematic, or problem-solution).</p>
+                        </div>
+                        <div>
+                            <strong>Evidence & Analysis</strong>
+                            <p>Support with evidence from peer-reviewed journals, graphs, and figures. Interpret data; don't just list facts.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Q&A -->
+                <div class="card" style="grid-column: 1 / -1; background-color: #f0f7ff;">
+                    <h3>Q&A Preparation (5–10 mins)</h3>
+                    <p>Prepare 2–3 "appendix" slides with detailed graphs or proofs specifically for potential questions. This shows depth and preparation.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Poster Presentation -->
+        <section id="poster">
+            <div class="section-header">
+                <span class="icon">🎨</span>
+                <h2>Poster Presentation Guidelines</h2>
+            </div>
+            
+            <div style="background: #fff9fa; padding: 1rem; border-left: 4px solid var(--primary); margin-bottom: 2rem;">
+                <strong>🎯 Objective:</strong> The poster should communicate your project clearly and visually. It must highlight the mathematical idea, your approach, and your understanding/progress.
+            </div>
+
+            <div class="poster-guidelines grid-3">
+                <div class="card">
+                    <span class="card-header">1. Title & Author</span>
+                    <p>Title of the project, Student name, Supervisor name.</p>
+                </div>
+                <div class="card">
+                    <span class="card-header">2. Introduction</span>
+                    <p>What is the topic? Why is it important? Keep it accessible to a general mathematics audience.</p>
+                </div>
+                <div class="card">
+                    <span class="card-header">3. Background / History</span>
+                    <p>Brief development, key definitions, important contributors. Avoid long text; use bullet points.</p>
+                </div>
+                <div class="card">
+                    <span class="card-header">4. Notation</span>
+                    <p>Clearly define symbols used. State basic definitions/theorems. This is very important in math posters.</p>
+                </div>
+                <div class="card">
+                    <span class="card-header">5. Problem Statement</span>
+                    <p>What exactly are you studying? State the main question(s) clearly.</p>
+                </div>
+                <div class="card">
+                    <span class="card-header">6. Approach</span>
+                    <p>Mathematical modeling, Theoretical approach, or Algorithm/computational method.</p>
+                </div>
+                <div class="card">
+                    <span class="card-header">7. Key Results</span>
+                    <p>Theorems/observations/computations. Use graphs, tables, or examples. Highlight important results.</p>
+                </div>
+                <div class="card">
+                    <span class="card-header">8. Computational Work</span>
+                    <p>Software used (Python, MATLAB, R). Brief description of implementation and sample outputs.</p>
+                </div>
+                <div class="card">
+                    <span class="card-header">9. Discussion & Future</span>
+                    <p>What do results mean? Any limitations? What remains to be done?</p>
+                </div>
+                <div class="card" style="grid-column: 1 / -1; background-color: #f9f9f9; border-style: dashed;">
+                    <span class="card-header">⚠️ Important Design Guidelines</span>
+                    <div class="grid-3" style="margin-top: 10px;">
+                        <ul>
+                            <li>Use minimal text, prefer bullet points</li>
+                            <li>Include examples, diagrams, or graphs</li>
+                        </ul>
+                        <ul>
+                            <li>Ensure clear mathematical notation</li>
+                            <li>Maintain logical flow</li>
+                        </ul>
+                        <ul>
+                            <li>Readable font size (minimum ~24 pt)</li>
+                            <li>Avoid overcrowding</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card" style="margin-top: 1.5rem;">
+                <h3>🧩 Flexibility Note</h3>
+                <p>Not all sections are mandatory for every topic.</p>
+                <ul style="display: flex; gap: 20px; list-style: disc; margin-left: 20px;">
+                    <li><strong>Pure theory topics:</strong> Focus more on definitions, theorems, proofs.</li>
+                    <li><strong>Applied topics:</strong> Include modeling, computation, graphs.</li>
+                </ul>
+                <p style="margin-top: 10px;"><strong>✅ Minimum Checklist:</strong> Title, Introduction, Background/Notation, Problem Statement, Approach, Results, References.</p>
+            </div>
+        </section>
+
+        <!-- 6. Report Writing (Added based on image evaluation) -->
+        <section id="report">
+            <div class="section-header">
+                <span class="icon">📝</span>
+                <h2>Report Writing</h2>
+            </div>
+            <p style="margin-bottom: 1.5rem;">The final report is worth 20 marks. It is the permanent record of your research.</p>
+            
+            <div class="grid-2">
+                <div class="card">
+                    <h3>Structure & Organization</h3>
+                    <p>A logical flow is critical for readability. Your report should generally follow:</p>
+                    <ol style="margin-left: 20px; margin-top: 10px;">
+                        <li><strong>Abstract:</strong> A brief summary of the entire project.</li>
+                        <li><strong>Introduction:</strong> Background, Motivation, and Problem Statement.</li>
+                        <li><strong>Methodology:</strong> How you approached the problem.</li>
+                        <li><strong>Results & Discussion:</strong> Findings and their interpretation.</li>
+                        <li><strong>Conclusion:</strong> Summary and Future Work.</li>
+                        <li><strong>References:</strong> Proper citation of all sources.</li>
+                    </ol>
+                </div>
+                
+                <div class="card">
+                    <h3>Mathematical Accuracy</h3>
+                    <ul>
+                        <li><strong>Notation:</strong> Be consistent. Define symbols before using them.</li>
+                        <li><strong>Rigor:</strong> State theorems precisely. Proofs should be clear and step-by-step.</li>
+                        <li><strong>Language:</strong> Use formal academic English. Avoid slang and overly casual language.</li>
+                        <li><strong>Formatting:</strong> Use LaTeX or a proper equation editor to ensure mathematical expressions look professional.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2023 UGA Mathematics. All rights reserved.</p>
+            <p style="font-size: 0.9rem; margin-top: 0.5rem;">
+                <a href="https://ugamath.github.io/ug-advising/">Return to Advising Home</a>
+            </p>
+        </div>
+    </footer>
+
+</body>
+</html>
